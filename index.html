@@ -7,7 +7,6 @@
   <style>
     :root {
       --bg: #0f1117;
-      --surface: #1a1d27;
       --text: #e2e4e9;
       --muted: #9a9daa;
       --accent: #60a5fa;
@@ -163,7 +162,7 @@
       <code>*.boingfwip.com</code> subdomain and it works instantly.
     </p>
 
-    <table class="dns-table">
+    <table class="dns-table" aria-label="Example subdomain DNS resolutions">
       <thead>
         <tr><th>You type</th><th>It resolves to</th></tr>
       </thead>
@@ -195,8 +194,11 @@ $ curl http://myapp.boingfwip.com:8080
 
     <div class="video-container">
       <iframe
-        src="https://www.youtube.com/embed/V0gm0R9I1aQ"
+        src="https://www.youtube-nocookie.com/embed/V0gm0R9I1aQ"
         title="Scrubs — Ted's Boing Fwip"
+        loading="lazy"
+        referrerpolicy="no-referrer"
+        sandbox="allow-scripts allow-same-origin allow-presentation"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowfullscreen>
       </iframe>
