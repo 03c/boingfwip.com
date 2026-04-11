@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>boingfwip.com — Local Dev Domain</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --text: #e2e4e9;
+      --muted: #9a9daa;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --code-bg: #252833;
+      --border: #2d3040;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 2rem;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    h1 span { color: var(--accent); }
+
+    .tagline {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-top: 2.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    p { margin-bottom: 1rem; }
+
+    code {
+      background: var(--code-bg);
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+      font-size: 0.92em;
+      font-family: "SF Mono", "Fira Code", "Fira Mono", Menlo, Consolas, monospace;
+    }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      overflow-x: auto;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover { color: var(--accent-hover); text-decoration: underline; }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 */
+      margin: 1.5rem 0 2rem;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .video-container iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+
+    .dns-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.92rem;
+    }
+
+    .dns-table th,
+    .dns-table td {
+      text-align: left;
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dns-table th {
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+    }
+
+    .dns-table td code {
+      font-size: 0.88rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1><span>*.boingfwip.com</span></h1>
+    <p class="tagline">A wildcard domain that points to <code>127.0.0.1</code> — for local development.</p>
+
+    <h2>What is this?</h2>
+    <p>
+      Every subdomain of <code>boingfwip.com</code> resolves to <code>127.0.0.1</code>.
+      That means <code>myapp.boingfwip.com</code>, <code>api.boingfwip.com</code>,
+      <code>anything-you-want.boingfwip.com</code> — they all point straight back to
+      your local machine.
+    </p>
+
+    <h2>Why is this useful?</h2>
+    <p>
+      Sometimes you need a real domain name during local development. Maybe you're
+      testing cookie scoping across subdomains, working with OAuth callbacks that
+      reject <code>localhost</code>, or running a reverse proxy that routes by
+      hostname. Instead of editing <code>/etc/hosts</code> every time, just use a
+      <code>*.boingfwip.com</code> subdomain and it works instantly.
+    </p>
+
+    <table class="dns-table">
+      <thead>
+        <tr><th>You type</th><th>It resolves to</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>myapp.boingfwip.com</code></td><td><code>127.0.0.1</code></td></tr>
+        <tr><td><code>api.boingfwip.com</code></td><td><code>127.0.0.1</code></td></tr>
+        <tr><td><code>whatever.boingfwip.com</code></td><td><code>127.0.0.1</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Quick example</h2>
+    <pre><code># Start your local server
+$ python -m http.server 8080
+
+# Visit in your browser
+$ curl http://myapp.boingfwip.com:8080
+# → hits 127.0.0.1:8080</code></pre>
+
+    <h2>Why "boing fwip"?</h2>
+    <p>
+      The name comes from the TV show <strong>Scrubs</strong>. There's a scene where
+      Ted Buckland — the perpetually downtrodden hospital lawyer — deflects insults
+      with a hand gesture and the phrase <em>"boing fwip!"</em>. It's his version of
+      "I'm rubber and you're glue." The gesture, the delivery, all of it — perfect Ted.
+    </p>
+    <p>
+      It had no business being this funny, but here we are. So we named a domain after it.
+    </p>
+
+    <div class="video-container">
+      <iframe
+        src="https://www.youtube.com/embed/V0gm0R9I1aQ"
+        title="Scrubs — Ted's Boing Fwip"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </main>
+
+  <footer>
+    Made by <a href="https://hardcopy.dev">hardcopy.dev</a>
+  </footer>
+</body>
+</html>
