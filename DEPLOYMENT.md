@@ -18,7 +18,7 @@ public site, not a local resolver):
 
 | URL | Observed result |
 | --- | --- |
-| `http://boingfwip.com/` | HTTP 200; body byte-identical to the repo's `index.html` on `main` at check time (commit `7d4c564`) |
+| `http://boingfwip.com/` | HTTP 200; body byte-identical to the repo's `index.html` on `main` at check time (commit `7d4c564caeb7c3d11a9e2c010900b6ad6c0d5d97`) |
 | `https://boingfwip.com/` | HTTP 200 — TLS works at the edge even though HTTPS is not enforced in Pages settings |
 | `https://03c.github.io/boingfwip.com/` | HTTP 301 → `http://boingfwip.com/`; the canonical GitHub Pages URL redirects to the custom domain |
 
@@ -51,9 +51,21 @@ OIDC (`id-token: write`) and there are no repository secrets.
 Find the run for merge SHA `<sha>`:
 
 ```sh
-gh run list -R 03c/boingfwip.com -c <sha> \
+# The -c filter matches the run's head_sha exactly — it needs the FULL
+# 40-character SHA. A short SHA (e.g. 7d4c564) silently returns [].
+sha=$(git rev-parse <merge-commit>)
+# (for a merged PR instead: gh pr view <n> --json mergeCommit --jq .mergeCommit.oid)
+
+gh run list -R 03c/boingfwip.com --workflow deploy.yml -c "$sha" \
   --json databaseId,headSha,conclusion,displayTitle
 ```
+
+**Short-SHA caveat:** `gh run list -c` does *no* prefix matching, so passing a
+short SHA returns an empty list even when a deploy ran — never conclude "no
+deploy ran" from `-c <short-sha>`; expand to the full 40 characters first.
+`--workflow deploy.yml` restricts the query to the deploy workflow, so
+unrelated workflows that happen to run on the same SHA cannot pollute the
+result.
 
 Or list recent deploy runs and match the `headSha`:
 
@@ -145,6 +157,11 @@ state**.
 ## What gets deployed
 
 `.github/workflows/deploy.yml` uploads the **entire repo root** (`path: .`) as
-the Pages artifact — everything at the root is published as-is (currently
-`index.html`, `README.md`, `.github/`, and this file). There is no build step;
-`index.html` is served unchanged.
+the Pages artifact via `actions/upload-pages-artifact@v3`, which excludes
+`.git/` and `.github/` from the artifact. Everything else at the root is
+published as-is (currently `index.html`, `README.md`, and this file). There is
+no build step; `index.html` is served unchanged.
+
+Verified by request on 2026-12-18: `/README.md` and `/index.html` → HTTP 200;
+`/.github/workflows/deploy.yml` → HTTP 404 — the `.github/` directory is
+**not** published.
